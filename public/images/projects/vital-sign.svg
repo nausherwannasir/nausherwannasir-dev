@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#0d0e0c"/>
+
+  <!-- camera lens hint, top-right -->
+  <g transform="translate(648 132)">
+    <circle r="34" fill="none" stroke="#c8fa4b" stroke-width="2" opacity="0.5"/>
+    <circle r="20" fill="none" stroke="#c8fa4b" stroke-width="2" opacity="0.7"/>
+    <circle r="7" fill="#c8fa4b" opacity="0.9"/>
+  </g>
+
+  <!-- faint baseline -->
+  <line x1="100" y1="262" x2="700" y2="262" stroke="#242424" stroke-width="2"/>
+
+  <!-- ECG / pulse trace -->
+  <polyline fill="none" stroke="#c8fa4b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"
+    points="100,262 250,262 278,262 292,238 306,262 332,262 352,262 366,262 380,150 396,338 412,262 470,262 502,262 524,226 556,262 700,262"/>
+
+  <!-- pulse point -->
+  <circle cx="380" cy="150" r="6" fill="#c8fa4b"/>
+
+  <text x="44" y="60" font-family="monospace" font-size="12" fill="#8a8a85" letter-spacing="3">RPPG / CAMERA</text>
+  <text x="44" y="456" font-family="monospace" font-size="20" fill="#f4f4f0" letter-spacing="2">VITAL-SIGN</text>
+</svg>
