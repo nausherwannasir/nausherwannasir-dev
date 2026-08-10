@@ -6,13 +6,13 @@ export const site = {
   shortName: "Nash",
   // Used for SEO. Update if your production domain changes.
   url: "https://nausherwannasir.dev",
-  role: "Software Engineer & Frontend Developer",
+  role: "Software Engineer",
   // One-line statement used in the hero and meta description.
-  tagline: "I build things. I write about them.",
+  tagline: "I build software that ships and holds up.",
   description:
-    "Nausherwan Nasir (Nash) — software engineer and frontend developer. Projects, case studies, and writing on building, learning, and the work in between.",
-  location: "Brossard, QC \u2192 Toronto, ON",
-  email: "hello@nausherwannasir.dev", // TODO: replace with your real contact email
+    "Nausherwan Nasir — software engineer in Mississauga, ON. Full-stack web apps, APIs, and machine-learning tools, plus writing on the work in between.",
+  location: "Mississauga, ON",
+  email: "nausherwan436@gmail.com",
   socials: {
     github: "https://github.com/nausherwannasir", 
     linkedin: "https://www.linkedin.com/in/nausherwannasir", 
@@ -22,7 +22,17 @@ export const site = {
   resumeUrl: "/nausherwan-nasir-resume.pdf",
 };
 
+// Header nav. Section links are absolute (`/#id`) so they still work from
+// /blog and /work — the browser lands on the home page, then scrolls.
 export const nav = [
+  { label: "About me", href: "/#about" },
+  { label: "Work", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
+  { label: "Read", href: "/blog" },
+];
+
+// Full pages, listed in the footer sitemap.
+export const pages = [
   { label: "Work", href: "/work" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },

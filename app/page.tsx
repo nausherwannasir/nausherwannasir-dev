@@ -1,143 +1,136 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { getFeaturedProjects, getAllPosts } from "@/lib/mdx";
+import { getAllProjects, getAllPosts } from "@/lib/mdx";
 import { site } from "@/lib/site";
-import { AnimatedText } from "@/components/ui/AnimatedText";
 import { Reveal } from "@/components/ui/Reveal";
 import { Marquee } from "@/components/ui/Marquee";
-import { ProjectCard } from "@/components/ui/ProjectCard";
-import { PostCard } from "@/components/blog/PostCard";
-
-const skills = [
-  "React",
-  "TypeScript",
-  "Next.js",
-  "Node.js",
-  "Python",
-  "PostgreSQL",
-  "Docker",
-  "AWS",
-];
+import { Hero } from "@/components/home/Hero";
+import { About } from "@/components/home/About";
+import { Experience } from "@/components/home/Experience";
+import { PinkBand } from "@/components/home/PinkBand";
+import { Skills } from "@/components/home/Skills";
+import { Contact } from "@/components/home/Contact";
 
 export default function HomePage() {
-  const featured = getFeaturedProjects().slice(0, 3);
-  const posts = getAllPosts().slice(0, 3);
+  const projects = getAllProjects();
+  const posts = getAllPosts().slice(0, 5);
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative flex min-h-[calc(92vh-5rem)] items-center overflow-hidden">
-        <div className="pointer-events-none absolute -left-1/4 top-1/4 h-[60vh] w-[60vh] rounded-full bg-accent/10 blur-[120px]" />
-        <div className="pointer-events-none absolute right-0 top-0 h-[40vh] w-[40vh] rounded-full bg-accent/[0.06] blur-[100px]" />
+      <Hero />
 
-        <div className="shell relative w-full py-20">
+      {/* Intro sits below the hero band so the portrait can meet its edge. */}
+      <section className="band-paper py-14 sm:py-16">
+        <div className="shell flex flex-col items-center">
+          <p className="zine-body max-w-lg text-center text-ink">
+            A comp sci grad who ships things — full-stack web apps, APIs, and
+            machine-learning tools. Previously a landing page for 15,000+ people
+            a month, and a wardrobe app that sees.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/#experience" className="pill">
+              The work
+            </Link>
+            <a href={`mailto:${site.email}`} className="pill">
+              Say hello
+            </a>
+            <Link href="/blog" className="pill">
+              Read
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <Marquee
+        items={[
+          "music production",
+          "audio engineering",
+          "restoring a car",
+          "snowboarding",
+          "learning french",
+          "urdu · punjabi · english",
+          "linux + bash",
+        ]}
+      />
+
+      <About />
+      <Experience />
+      <PinkBand />
+
+      {/* ---------- PROJECTS ---------- */}
+      <section id="projects" className="band-cream scroll-mt-24 py-20 sm:py-28">
+        <div className="shell">
           <Reveal>
-            <span className="label">{site.role}</span>
+            <h2 className="section-title text-display-sm">Things I built</h2>
           </Reveal>
 
-          <AnimatedText
-            text="I build things. I write about them."
-            accentWords={["build", "write"]}
-            className="mt-6 max-w-[18ch] font-display text-display font-semibold"
-          />
-
-          <Reveal delay={0.6} className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <p className="max-w-md text-lg leading-relaxed text-muted">
-              {site.name}. Software engineer building useful, honest products and
-              writing about the work in between. Currently in {site.location}.
-            </p>
-            <Link
-              href="/work"
-              className="group inline-flex w-fit items-center gap-2 font-mono text-sm uppercase tracking-[0.12em] text-text"
-            >
-              <span className="hover-line">View the work</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
+          <Reveal delay={0.05}>
+            <div className="rule-dotted my-10" />
           </Reveal>
-        </div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-faint">
-          <ArrowDown className="h-5 w-5" />
-        </div>
-      </section>
-
-      <Marquee items={skills} />
-
-      {/* FEATURED WORK */}
-      <section className="shell py-24 sm:py-32">
-        <Reveal className="mb-12 flex items-end justify-between">
-          <div>
-            <span className="label">Selected work</span>
-            <h2 className="mt-3 font-display text-display-sm font-semibold tracking-tight">
-              Things I&apos;ve built
-            </h2>
+          <div className="grid gap-x-12 gap-y-14 md:grid-cols-2">
+            {projects.map((project, i) => (
+              <Reveal key={project.slug} delay={i * 0.06}>
+                <Link href={`/work/${project.slug}`} className="group block">
+                  <h3 className="section-title text-2xl transition-opacity group-hover:opacity-60 sm:text-3xl">
+                    {project.title}
+                  </h3>
+                  <p className="zine-body mt-4 text-ink">
+                    {project.description}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2.5">
+                    {project.tags.map((tag) => (
+                      <span key={tag} className="pill">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
           </div>
-          <Link
-            href="/work"
-            className="hover-line hidden font-mono text-sm uppercase tracking-[0.12em] text-muted hover:text-text sm:block"
-          >
-            All projects
-          </Link>
-        </Reveal>
+        </div>
+      </section>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-          {featured[0] && (
-            <Reveal className="md:col-span-7">
-              <ProjectCard project={featured[0]} size="large" />
-            </Reveal>
-          )}
-          {featured[1] && (
-            <Reveal delay={0.1} className="md:col-span-5">
-              <ProjectCard project={featured[1]} />
-            </Reveal>
-          )}
-          {featured[2] && (
-            <Reveal delay={0.1} className="md:col-span-5">
-              <ProjectCard project={featured[2]} />
-            </Reveal>
-          )}
-          <Reveal delay={0.2} className="md:col-span-7">
-            <Link
-              href="/work"
-              className="group flex h-full min-h-[200px] flex-col justify-between rounded-[var(--radius)] border border-dashed border-border p-8 transition-colors hover:border-accent-dim"
-            >
-              <span className="label">More</span>
-              <span className="font-display text-3xl tracking-tight transition-colors group-hover:text-accent sm:text-4xl">
-                See everything I&apos;ve
-                <br />
-                been working on
-                <ArrowUpRight className="ml-2 inline h-7 w-7" />
-              </span>
-            </Link>
+      <Skills />
+
+      {/* ---------- WRITING ---------- */}
+      <section id="writing" className="band-paper-2 scroll-mt-24 py-20 sm:py-28">
+        <div className="shell">
+          <Reveal>
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h2 className="section-title text-display-sm">Read my work</h2>
+              <Link href="/blog" className="script text-2xl underline decoration-2 underline-offset-4 hover:opacity-70">
+                all posts
+              </Link>
+            </div>
           </Reveal>
-        </div>
-      </section>
 
-      {/* LATEST POSTS */}
-      <section className="shell py-12 sm:py-20">
-        <Reveal className="mb-12 flex items-end justify-between">
+          <Reveal delay={0.05}>
+            <div className="rule-dotted my-10" />
+          </Reveal>
+
           <div>
-            <span className="label">From the blog</span>
-            <h2 className="mt-3 font-display text-display-sm font-semibold tracking-tight">
-              Latest writing
-            </h2>
+            {posts.map((post, i) => (
+              <Reveal key={post.slug} delay={i * 0.05}>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5"
+                >
+                  <span className="section-title text-xl text-ink transition-colors group-hover:text-accent sm:text-2xl">
+                    {post.title}
+                  </span>
+                  <span className="zine-body text-ink-faint">
+                    {post.category}
+                  </span>
+                </Link>
+                <div className="rule-dotted opacity-40" />
+              </Reveal>
+            ))}
           </div>
-          <Link
-            href="/blog"
-            className="hover-line hidden font-mono text-sm uppercase tracking-[0.12em] text-muted hover:text-text sm:block"
-          >
-            All posts
-          </Link>
-        </Reveal>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {posts.map((post, i) => (
-            <Reveal key={post.slug} delay={i * 0.08}>
-              <PostCard post={post} variant="compact" />
-            </Reveal>
-          ))}
         </div>
       </section>
+
+      <Contact />
     </>
   );
 }

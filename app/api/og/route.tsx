@@ -16,7 +16,7 @@ export function GET(req: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0a0a0a",
+          backgroundColor: "#2e1a16",
           padding: "70px",
           fontFamily: "sans-serif",
         }}
@@ -25,7 +25,7 @@ export function GET(req: Request) {
           <div
             style={{
               fontSize: 24,
-              color: "#c8fa4b",
+              color: "#c4271d",
               textTransform: "uppercase",
               letterSpacing: "4px",
             }}
@@ -39,7 +39,7 @@ export function GET(req: Request) {
             display: "flex",
             fontSize: title.length > 40 ? 64 : 80,
             fontWeight: 800,
-            color: "#f4f4f0",
+            color: "#f4ece1",
             lineHeight: 1.05,
             letterSpacing: "-2px",
             maxWidth: "1000px",
@@ -57,7 +57,7 @@ export function GET(req: Request) {
             fontSize: 28,
           }}
         >
-          <span style={{ color: "#f4f4f0", fontWeight: 700 }}>Nausherwan Nasir</span>
+          <span style={{ color: "#f4ece1", fontWeight: 700 }}>Nausherwan Nasir</span>
           <span>nausherwannasir.dev</span>
         </div>
 
@@ -68,7 +68,7 @@ export function GET(req: Request) {
             left: 0,
             width: "100%",
             height: "8px",
-            backgroundColor: "#c8fa4b",
+            backgroundColor: "#c4271d",
           }}
         />
       </div>

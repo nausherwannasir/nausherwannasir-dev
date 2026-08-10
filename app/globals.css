@@ -3,86 +3,221 @@
 @tailwind utilities;
 
 /* ============================================================
-   DESIGN TOKENS
-   Dark-first, editorial, bold. Single lime accent on near-black.
+   DESIGN TOKENS — "Her" (2013)
+   Pulled off the film's own materials: the site's vivid red panel,
+   the poster's magenta-pink, the warm oatmeal of the interiors,
+   and the vermilion of the OS1 card / Theodore's shirt.
    ============================================================ */
 :root {
-  --bg: #0a0a0a;
-  --surface: #131313;
-  --surface-2: #1a1a1a;
-  --border: #242424;
-  --text: #f4f4f0;
-  --muted: #8a8a85;
-  --faint: #565652;
-  --accent: #c8fa4b;
-  --accent-dim: #97c52f;
+  --cream: #f4ece1;
+  --paper: #ebe1d4;
+  --paper-2: #e0d3c2;
+  --red: #c4271d;
+  --vermilion: #d9503c;
+  --pink: #e9557f;
+  --ink: #2e1a16;
+  --ink-soft: #6e534a;
+  --ink-faint: #a18c81;
 
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Aliases so the blog/work pages keep resolving. */
+  --bg: var(--paper);
+  --surface: var(--cream);
+  --surface-2: var(--paper-2);
+  --border: #cdb9a6;
+  --text: var(--ink);
+  --muted: var(--ink-soft);
+  --faint: var(--ink-faint);
+  --accent: var(--red);
+  --accent-dim: var(--vermilion);
+  --accent-soft: var(--vermilion);
+  --accent-contrast: var(--cream);
+
+  /* "her" logotype is a round geometric lowercase — Poppins is the
+     closest freely-licensed match. */
+  --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Kaushan is Latin-only; the browser falls through per-glyph to the Noto
+     faces for the Urdu and Punjabi greetings. */
+  --font-script: "Kaushan Script", "Noto Nastaliq Urdu", "Noto Sans Gurmukhi",
+    ui-serif, cursive;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 
   --radius: 14px;
   --shell: clamp(1.25rem, 5vw, 4.5rem);
 }
 
-[data-theme="light"] {
-  --bg: #f3f2ec;
-  --surface: #ffffff;
-  --surface-2: #ebeae3;
-  --border: #d9d8cf;
-  --text: #121210;
-  --muted: #5e5e58;
-  --faint: #9a9a90;
-  --accent: #5b8a00;
-  --accent-dim: #6f9c1a;
-}
-
-* {
-  border-color: var(--border);
-}
+* { border-color: var(--border); }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-feature-settings: "ss01", "cv01", "cv11";
+  background-color: var(--paper);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-::selection {
-  background: var(--accent);
-  color: #0a0a0a;
-}
+::selection { background: var(--red); color: var(--cream); }
 
-/* Thin custom scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 99px; border: 2px solid var(--bg); }
-::-webkit-scrollbar-thumb:hover { background: var(--border); }
+::-webkit-scrollbar-track { background: var(--paper-2); }
+::-webkit-scrollbar-thumb { background: var(--vermilion); border-radius: 99px; border: 2px solid var(--paper-2); }
+::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
 /* ============================================================
-   LAYOUT SHELL
+   LAYOUT
    ============================================================ */
 .shell {
   width: 100%;
-  max-width: var(--max-width, 1440px);
+  max-width: 72rem;
   margin-inline: auto;
   padding-inline: var(--shell);
 }
 
+.band-cream { background: var(--cream); }
+.band-paper { background: var(--paper); }
+.band-paper-2 { background: var(--paper-2); }
+.band-red { background: var(--red); color: var(--cream); }
+.band-pink { background: var(--pink); color: var(--cream); }
+
+/* ============================================================
+   TYPE
+   ============================================================ */
+/* The "her" treatment: round geometric, lowercase, tight, heavy. */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: lowercase;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+
+/* The reveal: a second copy of the wordmark, drawn in front of the portrait
+   as outline only, so the letters appear to pass through him. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 3px var(--red);
+}
+.text-outline-cream {
+  color: transparent;
+  -webkit-text-stroke: 3px var(--cream);
+}
+
+/* Opt out of .wordmark's lowercasing — figures keep their capitals. */
+.keep-case {
+  text-transform: none;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: lowercase;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--red);
+}
+
+/* Small tracked uppercase — the film site's "NOW PLAYING" register. */
+.zine-body {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+}
+
 .label {
-  font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.18em;
+  font-weight: 600;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--red);
+}
+
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--red);
+  line-height: 1.25;
+}
+
+/* ============================================================
+   MOTIFS
+   ============================================================ */
+.rule-dotted {
+  height: 2px;
+  width: 100%;
+  background-image: radial-gradient(circle, var(--red) 1px, transparent 1.2px);
+  background-size: 7px 2px;
+  background-repeat: repeat-x;
+  opacity: 0.6;
+}
+
+.bubble {
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1.5rem 2rem;
+  border: 2px dotted var(--red);
+  border-radius: 50%;
+}
+
+.leader {
+  width: 2px;
+  background-image: radial-gradient(circle, var(--red) 1px, transparent 1.2px);
+  background-size: 2px 7px;
+  background-repeat: repeat-y;
+  position: relative;
+}
+.leader::after {
+  content: "";
+  position: absolute;
+  bottom: -5px; left: 50%;
+  translate: -50% 0;
+  width: 8px; height: 8px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+/* The film site's outlined rectangular buttons. */
+.pill {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  transition: background-color 0.25s, color 0.25s;
+}
+.pill:hover { background: var(--red); color: var(--cream); }
+
+.pill-invert { color: var(--cream); border-radius: 2px; }
+.pill-invert:hover { background: var(--cream); color: var(--red); }
+
+/* For use on the pink band, where both red and cream sit too close in tone. */
+.pill-ink { color: var(--ink); }
+.pill-ink:hover { background: var(--ink); color: var(--cream); }
+
+/* Warm grade on photography — the film's interiors, not a harsh duotone. */
+.warm-photo img {
+  filter: saturate(0.85) contrast(1.04) sepia(0.16);
+}
+
+/* The source photo crops him at the chest, so the torso would otherwise end
+   on a hard horizontal line. Dissolve the bottom into the page instead. */
+.portrait-fade img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 99%);
 }
 
 .hover-line {
@@ -95,24 +230,56 @@ body {
 .hover-line:hover { background-size: 100% 1px; }
 
 /* ============================================================
-   GRAIN / NOISE TEXTURE OVERLAY
+   ENTRANCE ANIMATIONS — CSS, not JS.
+   Framer Motion renders its `initial` state into the SSR HTML and only
+   clears it on hydration, so a hiccup there leaves the page blank. These
+   need no JS, and the reduced-motion rule below collapses them to instant.
    ============================================================ */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: -150%;
-  z-index: 1;
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.anim-up { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-in { animation: fadeIn 1.1s ease-out both; }
+
+/* Equaliser bars for the "now playing" card. */
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq 1.1s ease-in-out infinite;
+}
+
+/* ============================================================
+   SCRATCH-TO-REVEAL
+   ============================================================ */
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  border-radius: var(--radius);
+  transition: opacity 0.7s ease;
+}
+.scratch-canvas[data-cleared="true"] {
+  opacity: 0;
   pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 8s steps(10) infinite;
 }
 
 /* ============================================================
    PROSE — blog body styling for MDX
    ============================================================ */
 .prose {
-  color: var(--text);
+  color: var(--ink);
   font-size: 1.0625rem;
   line-height: 1.75;
   max-width: 68ch;
@@ -120,49 +287,57 @@ body {
 .prose > * + * { margin-top: 1.5em; }
 .prose h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
-  line-height: 1.1;
+  font-weight: 700;
   letter-spacing: -0.02em;
+  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--red);
   margin-top: 2.4em;
   margin-bottom: 0.2em;
   scroll-margin-top: 6rem;
 }
 .prose h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  line-height: 1.3;
   margin-top: 1.8em;
   scroll-margin-top: 6rem;
 }
 .prose h2 a, .prose h3 a { color: inherit; text-decoration: none; }
 .prose a:not(h2 a):not(h3 a) {
-  color: var(--text);
+  color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--red);
   text-underline-offset: 4px;
   text-decoration-thickness: 2px;
   transition: color 0.2s;
 }
-.prose a:hover { color: var(--accent); }
-.prose strong { color: var(--text); font-weight: 650; }
+.prose a:hover { color: var(--red); }
+.prose strong { color: var(--ink); font-weight: 600; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose ul { list-style: none; }
-.prose ul > li { position: relative; padding-left: 1.2em; }
+.prose ul > li { position: relative; padding-left: 1.3em; }
 .prose ul > li::before {
   content: "";
-  position: absolute; left: 0; top: 0.72em;
-  width: 7px; height: 1px; background: var(--accent);
+  position: absolute; left: 0; top: 0.66em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--red);
 }
 .prose ol { list-style: decimal; }
-.prose ol > li::marker { color: var(--muted); font-family: var(--font-mono); font-size: 0.85em; }
+.prose ol > li::marker { color: var(--red); font-size: 0.9em; }
 .prose li + li { margin-top: 0.4em; }
-.prose hr { border: none; border-top: 1px solid var(--border); margin: 3em 0; }
-.prose img { border-radius: var(--radius); border: 1px solid var(--border); }
+.prose hr {
+  border: none; height: 2px;
+  background-image: radial-gradient(circle, var(--red) 1px, transparent 1.2px);
+  background-size: 7px 2px;
+  background-repeat: repeat-x;
+  margin: 3em 0;
+}
+.prose img { border-radius: var(--radius); border: 2px solid var(--border); }
 .prose :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: var(--surface-2);
+  background: var(--cream);
   padding: 0.15em 0.4em;
   border-radius: 6px;
   border: 1px solid var(--border);
@@ -172,8 +347,9 @@ body {
    SHIKI / rehype-pretty-code blocks
    ============================================================ */
 .prose pre {
-  background: var(--surface) !important;
-  border: 1px solid var(--border);
+  background: #2e1a16 !important;
+  color: var(--cream);
+  border: 2px solid var(--ink);
   border-radius: var(--radius);
   padding: 1.15rem 0;
   overflow-x: auto;
@@ -192,9 +368,9 @@ body {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.05em;
-  color: var(--muted);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  color: var(--cream);
+  background: var(--ink);
+  border: 2px solid var(--ink);
   border-bottom: none;
   border-radius: var(--radius) var(--radius) 0 0;
   padding: 0.6rem 1.25rem;
@@ -208,13 +384,11 @@ code[data-line-numbers] > .line::before {
   width: 1rem;
   margin-right: 1.4rem;
   text-align: right;
-  color: var(--faint);
+  color: var(--ink-faint);
 }
-[data-highlighted-line] { background: rgba(200, 250, 75, 0.08); }
+[data-highlighted-line] { background: rgba(217, 80, 60, 0.24); }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
   html { scroll-behavior: auto; }
-  .grain::before { animation: none; }
 }

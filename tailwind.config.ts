@@ -9,6 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // "Her" palette
+        cream: "var(--cream)",
+        paper: "var(--paper)",
+        "paper-2": "var(--paper-2)",
+        red: "var(--red)",
+        vermilion: "var(--vermilion)",
+        pink: "var(--pink)",
+        ink: "var(--ink)",
+        "ink-soft": "var(--ink-soft)",
+        "ink-faint": "var(--ink-faint)",
+        // Aliases so the blog/work pages keep resolving.
         bg: "var(--bg)",
         surface: "var(--surface)",
         "surface-2": "var(--surface-2)",
@@ -18,18 +29,25 @@ const config: Config = {
         faint: "var(--faint)",
         accent: "var(--accent)",
         "accent-dim": "var(--accent-dim)",
+        "accent-soft": "var(--accent-soft)",
       },
       fontFamily: {
         display: ["var(--font-display)", "ui-sans-serif", "system-ui"],
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui"],
+        script: ["var(--font-script)", "cursive"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {
         site: "1440px",
       },
       fontSize: {
-        display: ["clamp(3.25rem, 11vw, 7.5rem)", { lineHeight: "0.92", letterSpacing: "-0.04em" }],
-        "display-sm": ["clamp(2.5rem, 7vw, 4.5rem)", { lineHeight: "0.95", letterSpacing: "-0.03em" }],
+        // Full-bleed condensed wordmark, "PORTFOLIO" scale.
+        wordmark: ["clamp(3rem, 13vw, 10rem)", { lineHeight: "0.86", letterSpacing: "-0.045em" }],
+        // Hero name.
+        hero: ["clamp(3rem, 11vw, 8rem)", { lineHeight: "0.9", letterSpacing: "-0.04em" }],
+        // Section titles.
+        display: ["clamp(2.25rem, 6vw, 4rem)", { lineHeight: "1", letterSpacing: "-0.03em" }],
+        "display-sm": ["clamp(1.75rem, 3.5vw, 2.5rem)", { lineHeight: "1.05", letterSpacing: "-0.03em" }],
       },
       transitionTimingFunction: {
         "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",

@@ -8,3 +8,6 @@
 .vercel
 next-env.d.ts
 *.tsbuildinfo
+
+# Local Claude Code dev config
+.claude/
