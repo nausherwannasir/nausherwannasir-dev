@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { nav, site } from "@/lib/site";
+import { ScrollWaveform } from "@/components/layout/ScrollWaveform";
 
 export function Nav() {
   const pathname = usePathname();
@@ -32,6 +33,8 @@ export function Nav() {
           >
             nash.
           </Link>
+
+          <ScrollWaveform />
 
           <nav className="ml-auto hidden items-center gap-8 md:flex">
             {nav.map((item) => (

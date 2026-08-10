@@ -14,18 +14,19 @@ export function ProjectCard({
     <Link
       href={`/work/${project.slug}`}
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-[var(--radius)] border border-border bg-surface",
-        "transition-[transform,border-color,box-shadow] duration-500 ease-out-expo",
-        "hover:-translate-y-1 hover:border-accent-dim hover:shadow-[0_0_0_1px_var(--accent-dim),0_24px_60px_-30px_rgba(200,250,75,0.25)]"
+        "group relative flex flex-col overflow-hidden rounded-[var(--radius)] border-2 border-border bg-cream",
+        "transition-[transform,border-color] duration-500 ease-out-expo",
+        "hover:-translate-y-1 hover:border-red"
       )}
     >
       <div
         className={cn(
-          "relative w-full overflow-hidden bg-bg",
+          "relative w-full overflow-hidden bg-paper-2",
           size === "large" ? "aspect-[16/10]" : "aspect-[16/11]"
         )}
       >
         {project.thumbnail ? (
+          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={project.thumbnail}
             alt={project.title}
@@ -33,13 +34,12 @@ export function ProjectCard({
             loading="lazy"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-faint font-mono text-sm">
+          <div className="zine-body flex h-full w-full items-center justify-center text-ink-faint">
             {project.title}
           </div>
         )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-        <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-bg/80 backdrop-blur-sm transition-all duration-500 group-hover:border-accent group-hover:bg-accent">
-          <ArrowUpRight className="h-4 w-4 text-text transition-colors duration-500 group-hover:text-black" />
+        <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border-2 border-cream bg-cream/85 transition-colors duration-500 group-hover:border-red group-hover:bg-red">
+          <ArrowUpRight className="h-4 w-4 text-ink transition-colors duration-500 group-hover:text-cream" />
         </div>
       </div>
 
@@ -47,7 +47,7 @@ export function ProjectCard({
         <div className="flex items-baseline justify-between gap-4">
           <h3
             className={cn(
-              "font-display leading-none tracking-tight",
+              "section-title transition-opacity group-hover:opacity-70",
               size === "large" ? "text-3xl sm:text-4xl" : "text-2xl"
             )}
           >
@@ -55,12 +55,12 @@ export function ProjectCard({
           </h3>
           <span className="label shrink-0">{project.year}</span>
         </div>
-        <p className="text-muted leading-relaxed">{project.description}</p>
+        <p className="zine-body text-ink">{project.description}</p>
         <div className="mt-auto flex flex-wrap gap-2 pt-2">
           {project.tags.slice(0, 4).map((tag) => (
             <span
               key={tag}
-              className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint"
+              className="text-[10px] uppercase tracking-[0.14em] text-ink-faint"
             >
               {tag}
             </span>

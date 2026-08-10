@@ -18,10 +18,9 @@ export function Tag({
     <Comp
       onClick={onClick}
       className={cn(
-        "inline-flex items-center font-mono text-[11px] uppercase tracking-[0.12em] px-3 py-1.5 rounded-full border transition-colors duration-300",
-        active
-          ? "bg-accent text-black border-accent"
-          : "border-border text-muted hover:text-text hover:border-faint",
+        // Same language as the skill pills on the home page.
+        "pill",
+        active && "bg-red !text-cream",
         as === "button" && "cursor-pointer",
         className
       )}

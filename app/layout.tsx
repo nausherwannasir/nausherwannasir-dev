@@ -11,7 +11,6 @@ import "./globals.css";
 import { site } from "@/lib/site";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
-import { ScrollWaveform } from "@/components/layout/ScrollWaveform";
 import { JsonLd } from "@/components/JsonLd";
 
 // Site-level social preview image. Reuses your existing /api/og route with
@@ -75,7 +74,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans antialiased">
         <Nav />
-        <ScrollWaveform />
         <main className="relative z-10">{children}</main>
         <Footer />
       </body>
