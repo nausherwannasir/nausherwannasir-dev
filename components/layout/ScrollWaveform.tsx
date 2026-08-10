@@ -29,16 +29,18 @@ export function ScrollWaveform() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed bottom-5 left-5 z-40 hidden items-end gap-[3px] rounded-full bg-cream/85 px-3 py-2 shadow-sm backdrop-blur-sm md:flex"
+      // Lives inside the nav rather than floating: as a fixed overlay it sat
+      // on top of body copy at shorter viewport heights.
+      className="pointer-events-none hidden items-end gap-[3px] md:flex"
     >
       {BARS.map((height, i) => (
         <span
           key={i}
           className="w-[3px] rounded-full transition-[background-color,opacity] duration-300"
           style={{
-            height: `${Math.round(height * 34)}px`,
-            backgroundColor: i < lit ? "var(--red)" : "var(--ink-faint)",
-            opacity: i < lit ? 1 : 0.35,
+            height: `${Math.round(height * 20)}px`,
+            backgroundColor: "var(--ink)",
+            opacity: i < lit ? 0.9 : 0.25,
           }}
         />
       ))}
