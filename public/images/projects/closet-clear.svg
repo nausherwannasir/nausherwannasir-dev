@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
-  <rect width="800" height="500" fill="#0d0e0c"/>
+  <rect width="800" height="500" fill="#2e1a16"/>
 
   <!-- faint garment tiles behind -->
-  <g fill="#c8fa4b">
+  <g fill="#c4271d">
     <rect x="250" y="150" width="64" height="200" rx="6" opacity="0.16"/>
     <rect x="486" y="150" width="64" height="200" rx="6" opacity="0.16"/>
   </g>
 
   <!-- hanger -->
-  <g fill="none" stroke="#c8fa4b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#c4271d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
     <!-- hook -->
     <path d="M400 196 L400 168 C400 154 391 147 382 147 C371 147 364 156 364 165"/>
     <!-- triangle body -->
@@ -18,5 +18,5 @@
   </g>
 
   <text x="44" y="60" font-family="monospace" font-size="12" fill="#8a8a85" letter-spacing="3">WARDROBE / AI</text>
-  <text x="44" y="456" font-family="monospace" font-size="20" fill="#f4f4f0" letter-spacing="2">CLOSETCLEAR</text>
+  <text x="44" y="456" font-family="monospace" font-size="20" fill="#f4ece1" letter-spacing="2">CLOSETCLEAR</text>
 </svg>

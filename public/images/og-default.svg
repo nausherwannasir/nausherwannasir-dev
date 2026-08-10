@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#0a0a0a"/>
-  <text x="80" y="320" font-family="sans-serif" font-weight="800" font-size="96" fill="#f4f4f0">Nausherwan Nasir</text>
-  <text x="84" y="400" font-family="monospace" font-size="30" fill="#c8fa4b">I build things. I write about them.</text>
+  <rect width="1200" height="630" fill="#2e1a16"/>
+  <text x="80" y="320" font-family="sans-serif" font-weight="800" font-size="96" fill="#f4ece1">Nausherwan Nasir</text>
+  <text x="84" y="400" font-family="monospace" font-size="30" fill="#c4271d">I build software that ships and holds up.</text>
 </svg>

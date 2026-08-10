@@ -1,12 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/hanken-grotesk";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
+import "@fontsource/kaushan-script";
+import "@fontsource/noto-nastaliq-urdu";
+import "@fontsource/noto-sans-gurmukhi";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
-import { CustomCursor } from "@/components/layout/CustomCursor";
+import { ScrollWaveform } from "@/components/layout/ScrollWaveform";
 import { JsonLd } from "@/components/JsonLd";
 
 // Site-level social preview image. Reuses your existing /api/og route with
@@ -41,14 +46,14 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.role}`,
     description: site.description,
     siteName: site.name,
-    images: [ogImage], // ADDED: was missing, so home-page shares had no preview image.
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — ${site.role}`,
     description: site.description,
-    creator: twitterHandle, // ADDED
-    images: [ogImage], // ADDED
+    creator: twitterHandle,
+    images: [ogImage],
   },
   robots: { index: true, follow: true },
   alternates: { canonical: site.url },
@@ -57,30 +62,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#e9557f",
   width: "device-width",
   initialScale: 1,
 };
 
-// Set theme before paint to avoid a flash of the wrong theme.
-const themeScript = `
-  try {
-    var t = localStorage.getItem('theme') || 'dark';
-    document.documentElement.setAttribute('data-theme', t);
-  } catch (e) {}
-`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <JsonLd />
       </head>
-      <body className="grain font-sans antialiased">
-        <CustomCursor />
+      <body className="font-sans antialiased">
         <Nav />
-        <main className="relative z-10 pt-16 sm:pt-20">{children}</main>
+        <ScrollWaveform />
+        <main className="relative z-10">{children}</main>
         <Footer />
       </body>
     </html>

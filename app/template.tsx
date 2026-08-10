@@ -1,15 +1,9 @@
-"use client";
-
-import { motion } from "framer-motion";
-
+// Deliberately a passthrough.
+//
+// This used to wrap every page in a Framer Motion div with `initial={{opacity: 0}}`.
+// That state is rendered into the SSR HTML and only cleared on hydration, so any
+// interruption to the client animation left the entire site blank. A page
+// transition is not worth that failure mode.
 export default function Template({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <>{children}</>;
 }
